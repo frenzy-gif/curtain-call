@@ -46,44 +46,44 @@ body {
   letter-spacing: 1px;
 }
 
+/* Stage 3: Uses your actual drawing as the full card */
 .invite-card {
   position: relative;
-  width: 380px;
-  max-width: 90vw;
-  min-height: 480px;
-  background-color: #ffffff;
-  border: 14px solid #000000;
-  padding: 65px 30px 90px;
+  width: 420px;
+  max-width: 92vw;
+  cursor: default;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
-  text-align: center;
-  box-shadow: 0 0 40px rgba(255, 0, 0, 0.2);
-  cursor: default;
 }
 
-.top-emblem {
+.card-bg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.card-text {
   position: absolute;
-  top: 16px;
-  left: 18px;
-  color: #e60000;
-  font-weight: 900;
-  font-size: 1.6rem;
-  letter-spacing: -2px;
+  top: 54%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 68%;
+  text-align: center;
+  color: #000;
 }
 
-.invite-card h1 {
-  font-size: 1.8rem;
+.card-text h1 {
+  font-size: 1.65rem;
   letter-spacing: 2px;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
   text-transform: uppercase;
 }
 
-.invite-card p {
-  font-size: 1.05rem;
-  line-height: 1.6;
-  margin-bottom: 18px;
+.card-text p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 12px;
   font-weight: bold;
 }
 
@@ -92,17 +92,9 @@ body {
   background: #000;
   color: #fff;
   padding: 6px 12px;
-  font-size: 1.1rem;
+  font-size: 1rem;
   letter-spacing: 1px;
-  margin-top: 8px;
-}
-
-.mascot-peeking {
-  position: absolute;
-  bottom: 0;
-  right: 6px;
-  width: 95px;
-  pointer-events: none;
+  margin-top: 4px;
 }
 
 @keyframes fadeIn {
