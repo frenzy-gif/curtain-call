@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CURTAIN CALL — INVITATION</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle, #7a0000 0%, #3b0000 100%);
+      color: #111;
+      font-family: 'Wallpoet', 'Courier New', monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .stage {
+      display: none;
+      cursor: pointer;
+      animation: fadeIn 0.35s ease;
+      text-align: center;
+    }
+
+    .stage.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .envelope-img {
+      width: 440px;
+      max-width: 90vw;
+      transition: transform 0.2s ease;
+    }
+
+    .envelope-img:hover {
+      transform: scale(1.04);
+    }
+
+    .hint {
+      color: #ffcccc;
+      margin-top: 16px;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+    }
+
+    .invite-card {
+      position: relative;
+      width: 560px;
+      max-width: 94vw;
+      cursor: default;
+    }
+
+    .card-bg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .card-text {
+      position: absolute;
+      top: 57%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 52%;
+      text-align: center;
+      color: #000;
+    }
+
+    .card-text h1 {
+      font-size: 2rem;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .card-text p {
+      font-size: 0.95rem;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .ultimate-title {
+      display: inline-block;
+      background: #000;
+      color: #fff;
+      padding: 6px 14px;
+      font-size: 1.1rem;
+      letter-spacing: 1.5px;
+      margin-top: 4px;
+    }
+
+    .discord-link {
+      display: inline-block;
+      margin-top: 16px;
+      color: #ff1a1a;
+      font-size: 1.25rem;
+      letter-spacing: 2px;
+      text-decoration: none;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .discord-link:hover {
+      color: #ff6666;
+      transform: scale(1.06);
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" src="../assets/theme.mp3" loop></audio>
+
+  <div id="stage1" class="stage active" onclick="nextStage(2)">
+    <img src="../assets/envelope-closed.png" alt="Closed Envelope" class="envelope-img">
+    <p class="hint">[ CLICK TO OPEN ]</p>
+  </div>
+
+  <div id="stage2" class="stage" onclick="nextStage(3)">
+    <img src="../assets/envelope-open.png" alt="Open Envelope" class="envelope-img">
+    <p class="hint">[ PULL OUT CARD ]</p>
+  </div>
+
+  <div id="stage3" class="stage">
+    <div class="invite-card">
+      <img src="../assets/mascot-corner.png" alt="Invitation Card" class="card-bg">
+      
+      <div class="card-text">
+        <h1>RAXX!</h1>
+        <p>YOU HAVE BEEN CAST IN CURTAIN CALL.</p>
+        <p>YOU MAY DENY, OR ACCEPT<br>AND TAKE YOUR PLACE ON STAGE, CHOOSE YOUR</p>
+        <div class="ultimate-title">ULTIMATE</div>
+      </div>
+    </div>
+
+    <a href="https://discord.gg" target="_blank" class="discord-link">[ TAKE YOUR PLACE ON STAGE ]</a>
+  </div>
+
+  <script>
+    function nextStage(stageNum) {
+      const music = document.getElementById('bgMusic');
+      if (music && music.paused) {
+        music.volume = 0.5;
+        music.play().catch(() => {});
+      }
+
+      document.querySelectorAll('.stage').forEach(el => el.classList.remove('active'));
+      document.getElementById('stage' + stageNum).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
