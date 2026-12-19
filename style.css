@@ -1,0 +1,111 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #0d0d0f;
+  color: #111;
+  font-family: 'Courier New', Courier, monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+
+.stage {
+  display: none;
+  cursor: pointer;
+  animation: fadeIn 0.35s ease;
+  text-align: center;
+}
+
+.stage.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.envelope-img {
+  width: 340px;
+  max-width: 85vw;
+  transition: transform 0.2s ease;
+}
+
+.envelope-img:hover {
+  transform: scale(1.04);
+}
+
+.hint {
+  color: #777;
+  margin-top: 14px;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.invite-card {
+  position: relative;
+  width: 380px;
+  max-width: 90vw;
+  min-height: 480px;
+  background-color: #ffffff;
+  border: 14px solid #000000;
+  padding: 65px 30px 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(255, 0, 0, 0.2);
+  cursor: default;
+}
+
+.top-emblem {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  color: #e60000;
+  font-weight: 900;
+  font-size: 1.6rem;
+  letter-spacing: -2px;
+}
+
+.invite-card h1 {
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.invite-card p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 18px;
+  font-weight: bold;
+}
+
+.ultimate-title {
+  display: inline-block;
+  background: #000;
+  color: #fff;
+  padding: 6px 12px;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  margin-top: 8px;
+}
+
+.mascot-peeking {
+  position: absolute;
+  bottom: 0;
+  right: 6px;
+  width: 95px;
+  pointer-events: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
