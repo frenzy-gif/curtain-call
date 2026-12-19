@@ -111,6 +111,7 @@
       text-decoration: none;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
       transition: transform 0.2s ease, color 0.2s ease;
+      cursor: pointer;
     }
 
     .discord-link:hover {
@@ -151,10 +152,13 @@
       </div>
     </div>
 
-    <a href="https://discord.gg" target="_blank" class="discord-link">[ TAKE YOUR PLACE ON STAGE ]</a>
+    <a id="discordInvite" target="_blank" class="discord-link">[ TAKE YOUR PLACE ON STAGE ]</a>
   </div>
 
   <script>
+    const inviteCode = "Hj95Kt8m2";
+    document.getElementById('discordInvite').href = "https://" + "discord.gg/" + inviteCode;
+
     function nextStage(stageNum) {
       const music = document.getElementById('bgMusic');
       if (music && music.paused) {
