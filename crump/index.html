@@ -110,6 +110,8 @@
 </head>
 <body>
 
+  <audio id="bgMusic" src="../assets/theme.mp3" loop></audio>
+
   <div id="stage1" class="stage active" onclick="nextStage(2)">
     <img src="../assets/envelope-closed.png" alt="Closed Envelope" class="envelope-img">
     <p class="hint">[ CLICK TO OPEN ]</p>
@@ -127,7 +129,7 @@
       <div class="card-text">
         <h1>CRUMP</h1>
         <p>YOU HAVE BEEN CAST IN CURTAIN CALL.</p>
-        <p>YOU MAY DENY OR ACCEPT,<br>TAKE YOUR PLACE ON STAGE, THE</p>
+        <p>YOU MAY DENY, OR ACCEPT<br>AND TAKE YOUR PLACE ON STAGE, AS THE</p>
         <div class="ultimate-title">ULTIMATE PIN</div>
       </div>
     </div>
@@ -135,10 +137,17 @@
 
   <script>
     function nextStage(stageNum) {
+      const music = document.getElementById('bgMusic');
+      if (music && music.paused) {
+        music.volume = 0.5;
+        music.play().catch(() => {});
+      }
+
       document.querySelectorAll('.stage').forEach(el => el.classList.remove('active'));
       document.getElementById('stage' + stageNum).classList.add('active');
     }
   </script>
 
 </body>
+</html>
 </html>
