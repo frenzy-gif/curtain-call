@@ -46,15 +46,11 @@ body {
   letter-spacing: 1px;
 }
 
-/* Stage 3: Uses your actual drawing as the full card */
 .invite-card {
   position: relative;
-  width: 420px;
+  width: 440px;
   max-width: 92vw;
   cursor: default;
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
 .card-bg {
@@ -65,25 +61,25 @@ body {
 
 .card-text {
   position: absolute;
-  top: 54%;
+  top: 63%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 68%;
+  width: 66%;
   text-align: center;
   color: #000;
 }
 
 .card-text h1 {
-  font-size: 1.65rem;
+  font-size: 1.5rem;
   letter-spacing: 2px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   text-transform: uppercase;
 }
 
 .card-text p {
-  font-size: 0.95rem;
-  line-height: 1.5;
-  margin-bottom: 12px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  margin-bottom: 10px;
   font-weight: bold;
 }
 
@@ -91,8 +87,8 @@ body {
   display: inline-block;
   background: #000;
   color: #fff;
-  padding: 6px 12px;
-  font-size: 1rem;
+  padding: 5px 10px;
+  font-size: 0.95rem;
   letter-spacing: 1px;
   margin-top: 4px;
 }
