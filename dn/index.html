@@ -17,7 +17,7 @@
     body {
       background: radial-gradient(circle, #7a0000 0%, #3b0000 100%);
       color: #111;
-      font-family: 'Permanent Marker', 'Comic Sans MS', cursive, sans-serif;
+      font-family: 'Wallpoet', 'Courier New', monospace;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -87,7 +87,7 @@
     }
 
     .card-text p {
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       line-height: 1.45;
       margin-bottom: 12px;
     }
@@ -97,9 +97,26 @@
       background: #000;
       color: #fff;
       padding: 6px 14px;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       letter-spacing: 1.5px;
       margin-top: 4px;
+    }
+
+    .discord-link {
+      display: inline-block;
+      margin-top: 16px;
+      color: #ff1a1a;
+      font-size: 1.25rem;
+      letter-spacing: 2px;
+      text-decoration: none;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .discord-link:hover {
+      color: #ff6666;
+      transform: scale(1.06);
+      text-decoration: underline;
     }
 
     @keyframes fadeIn {
@@ -127,12 +144,14 @@
       <img src="../assets/mascot-corner.png" alt="Invitation Card" class="card-bg">
       
       <div class="card-text">
-        <h1>DN</h1>
+        <h1>DN!</h1>
         <p>YOU HAVE BEEN CAST IN CURTAIN CALL.</p>
         <p>YOU MAY DENY, OR ACCEPT<br>AND TAKE YOUR PLACE ON STAGE, CHOOSE YOUR</p>
         <div class="ultimate-title">ULTIMATE</div>
       </div>
     </div>
+
+    <a href="https://discord.gg" target="_blank" class="discord-link">[ TAKE YOUR PLACE ON STAGE ]</a>
   </div>
 
   <script>
@@ -149,5 +168,4 @@
   </script>
 
 </body>
-</html>
 </html>
