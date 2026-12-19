@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CURTAIN CALL — INVITATION</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- STAGE 1: Closed Envelope -->
+  <div id="stage1" class="stage active" onclick="nextStage(2)">
+    <img src="../assets/envelope-closed.png" alt="Closed Envelope" class="envelope-img">
+    <p class="hint">[ CLICK TO OPEN ]</p>
+  </div>
+
+  <!-- STAGE 2: Open Envelope with Red Eyes -->
+  <div id="stage2" class="stage" onclick="nextStage(3)">
+    <img src="../assets/envelope-open.png" alt="Open Envelope" class="envelope-img">
+    <p class="hint">[ PULL OUT CARD ]</p>
+  </div>
+
+  <!-- STAGE 3: Full Invitation Card -->
+  <div id="stage3" class="stage">
+    <div class="invite-card">
+      <div class="top-emblem">⚡⚡</div>
+      
+      <h1>CRUMP</h1>
+      <p>YOU HAVE BEEN CAST IN <strong>CURTAIN CALL</strong>.</p>
+      <p>TAKE YOUR PLACE ON STAGE,</p>
+      <div class="ultimate-title">ULTIMATE PIN</div>
+
+      <img src="../assets/mascot-corner.png" alt="Mascot" class="mascot-peeking">
+    </div>
+  </div>
+
+  <script>
+    function nextStage(stageNum) {
+      document.querySelectorAll('.stage').forEach(el => el.classList.remove('active'));
+      document.getElementById('stage' + stageNum).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
