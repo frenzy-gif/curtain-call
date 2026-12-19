@@ -4,23 +4,120 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CURTAIN CALL — INVITATION</title>
-  <link rel="stylesheet" href="../style.css?v=3">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0d0d0f;
+      color: #111;
+      font-family: 'Courier New', Courier, monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .stage {
+      display: none;
+      cursor: pointer;
+      animation: fadeIn 0.35s ease;
+      text-align: center;
+    }
+
+    .stage.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .envelope-img {
+      width: 340px;
+      max-width: 85vw;
+      transition: transform 0.2s ease;
+    }
+
+    .envelope-img:hover {
+      transform: scale(1.04);
+    }
+
+    .hint {
+      color: #777;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+
+    .invite-card {
+      position: relative;
+      width: 440px;
+      max-width: 92vw;
+      cursor: default;
+    }
+
+    .card-bg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .card-text {
+      position: absolute;
+      top: 60%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 66%;
+      text-align: center;
+      color: #000;
+    }
+
+    .card-text h1 {
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .card-text p {
+      font-size: 0.88rem;
+      line-height: 1.45;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .ultimate-title {
+      display: inline-block;
+      background: #000;
+      color: #fff;
+      padding: 5px 10px;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- STAGE 1: Closed Envelope -->
   <div id="stage1" class="stage active" onclick="nextStage(2)">
     <img src="../assets/envelope-closed.png" alt="Closed Envelope" class="envelope-img">
     <p class="hint">[ CLICK TO OPEN ]</p>
   </div>
 
-  <!-- STAGE 2: Open Envelope with Red Eyes -->
   <div id="stage2" class="stage" onclick="nextStage(3)">
     <img src="../assets/envelope-open.png" alt="Open Envelope" class="envelope-img">
     <p class="hint">[ PULL OUT CARD ]</p>
   </div>
 
-  <!-- STAGE 3: Full Invitation Card -->
   <div id="stage3" class="stage">
     <div class="invite-card">
       <img src="../assets/mascot-corner.png" alt="Invitation Card" class="card-bg">
